@@ -21,8 +21,9 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/api/*.test.ts\"",
+    "pretest:e2e": "npm run build",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:e2e"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
