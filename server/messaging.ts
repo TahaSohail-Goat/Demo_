@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { firstName, STAGE, type Channel, type Source } from '../shared/domain.ts';
+import { displayPhone, firstName, STAGE, type Channel, type Source } from '../shared/domain.ts';
 import type { ComposeView, MessageTemplate } from '../shared/types.ts';
 import { getClinicRow, type ClinicRow } from './clinics.ts';
 import { getRep, logActivity, type Context } from './context.ts';
@@ -21,10 +21,6 @@ const EMAIL_SUBJECTS: Record<string, string> = {
   'demo-follow-up': 'After the demo',
   'contract-nudge': 'Re: Service Agreement',
 };
-
-function displayPhone(e164: string): string {
-  return e164.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
-}
 
 function templatesFor(
   channel: Channel,
